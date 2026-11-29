@@ -1,0 +1,20 @@
+# build
+target/
+.anchor/
+test-ledger/
+node_modules/
+dist/
+app/dist/
+app/src/generated/
+.claude/
+
+# КЛЮЧИ И SEED-ФРАЗЫ НЕ КОММИТИМ
+*.json.key
+id.json
+*keypair*.json
+wallets/
+.env
+.env.*
+!.env.example
+
+.DS_Store

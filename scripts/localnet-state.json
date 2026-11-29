@@ -1,0 +1,24 @@
+{
+  "tokenA": "9FMtCdsyNv8ZMPP8zHBNsjyY3kV9cmBCNFvsJniMb6Fg",
+  "programId": "BtVPg6QESSwC4MBzWLYmwQsqK9ux4isyypX2RboUDuer",
+  "vaultState": "7TUqk51zHsGF9z4UDeusHpHPp4Qx6pUNrX55PcjW4mYs",
+  "txs": {
+    "initVault": "JG1paH8SBp7owSiRZfh5WUcEiGAvq9EqPAFS5EFgtoAppAg56ZDJUKDaYDto3ttnGa7pCVa2p3fgwDgAkTWgEkB",
+    "openUserAccount": "39DN6xat97pqCncNkkAdwqcdDcXC3baGCiWCJtGVCMFraE8mKimFadhjkfsuKaYdw6Dd8pR6fDx9sEfGpU4wZ78R",
+    "deposit": "2y4nwNioQhMhthwuuhys2tScHkyXKnFEbHeLeusVCZQpdvxKtQKWGZfFJ4cyNakGrencgKEygGbUkMsAtEzbPqZL",
+    "withdraw": "42X8fV9D9VPAz7pNrWAGyqGUCqifwJWKP3z9CYPgm1B5gbJ4WXDv9yaiXwkwSopfvhqZv8cQTqRhDZQn2Bhf6WSZ",
+    "createPool": "EYW2XyvCdP14C38tfeGiWe4YabzMBy7urnazQ4rnxAVmpChjxPJcFe4F6GBPK4pZ5NV39Ekd2MdHLQSv1aym87v",
+    "setPool": "Fy2WooVj1v1rFu2EvbEtpdW8gkGc4hEXF8gZXD9W24sNgku9QpucoShbxifvQqCMT5Rq4azqC88xWs2UKsMgRJo",
+    "swapRejected": "2tVd2aKuaNVDJ3cT8NGKxeEMVWhGQa5KcVzwHv3mBSDcmzRdoz7PToVjYAsXVBhWvTJ1XM9zcNrX1UnxL1yPUadh",
+    "manualPosition": "2zHFDHfXXm5QzEvTikRqaZjyT9BHTHWLhCinqGfUv6fepvY4jeLax7UA6meQuRCHPpGTxDZsn41Pv5NhPeeUnZBt",
+    "swapAtoB": "2YUaDiGvLTVYCbCh39ZRawCvahakcgXvFpoJRV8TrZDW3o783cC1BS7D2HLq5rqzhbrUbvgVZhGCZLmSQf5MHH3R",
+    "vaultOpenPosition": "5er1xeGNfTwQi8q86gg2b4dqGUjuB9Frd7haNm7JZSPSDERZgF8cLdRbLzGtg7ikii5dfpRZkwN5kDvEwXpN8Asa",
+    "collectFees": "4Rgsmq3EcG3LL2NbkZvvTqb7EiBFpT83SeiA9Jg2xtT7kmPAHGfeCQnCzTFAADfbPYXVDU5HtntTQ8oyC8j9qVac",
+    "vaultClosePosition": "5NsSSXdQGh1ksM8UpJSyFRhwAGDz5hEyYCb18B4vsa6RETQ1EijUt5DHmi8WcU6Gy1P5NoWGezyLtvXyrCUSu9Tx",
+    "swapBtoA": "sfxwAjHwWtXtA3WMVkJgNpXiBo1qppCDFb3MkQbbxWvNbhnfimQ5nLzegni5a6R2fyUf45DaUP77ysQrTmGoyC9"
+  },
+  "tokenB": "F2Ph6G84fV41huMZ97EqkzxD2n1dkz8wECQVD4HsHMmg",
+  "pool": "5sgH8g8GKrbTgSGdnRWLPtJmuWjSZWenUw92i8GhUpVE",
+  "manualPositionNft": "3BgK4ouKm9yszA2iVtSK8qYj3N1rmtJJYZ3mGj7kwaDB",
+  "vaultPositionNft": ""
+}

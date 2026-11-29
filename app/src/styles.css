@@ -1,0 +1,37 @@
+:root {
+  --bg: #0f1117;
+  --card: #181b24;
+  --line: #2a2f3d;
+  --text: #e8eaf0;
+  --muted: #8a90a2;
+  --accent: #7c5cff;
+  --ok: #3ecf8e;
+  --err: #ff6b6b;
+  --warn: #f5b84b;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--accent); }
+.page { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+h1 { margin: 0; font-size: 26px; }
+h2 { margin: 0 0 12px; font-size: 18px; }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.stat .value { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+.card.admin { border-color: #4b3d99; }
+.row { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 12px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-top: 10px; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+input { background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; width: 140px; font-size: 15px; }
+button { background: var(--accent); color: white; border: 0; border-radius: 8px; padding: 9px 16px; font-size: 14px; cursor: pointer; }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+.banner { border-radius: 10px; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); margin-bottom: 16px; word-break: break-word; }
+.banner.ok { border-color: var(--ok); }
+.banner.err, .err { color: var(--err); }
+.warn { color: var(--warn); }
+footer { margin-top: 24px; font-size: 13px; word-break: break-all; }

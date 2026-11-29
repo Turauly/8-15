@@ -1,0 +1,42 @@
+{
+  "name": "liquidity-vault",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "lint": "prettier --check \"tests/**/*.ts\" \"scripts/**/*.ts\"",
+    "w8:init": "ts-node scripts/w08_init_vault.ts",
+    "w9:deposit": "ts-node scripts/w09_deposit.ts",
+    "w10:withdraw": "ts-node scripts/w10_withdraw.ts",
+    "w11:tokens": "ts-node scripts/w11_create_tokens.ts",
+    "w11:pool": "ts-node scripts/w11_create_pool.ts",
+    "w11:position": "ts-node scripts/w11_open_manual_position.ts",
+    "w12:set-pool": "ts-node scripts/w12_set_pool.ts",
+    "w12:swap": "ts-node scripts/w12_swap.ts",
+    "w13:open": "ts-node scripts/w13_open_position.ts",
+    "w13:traffic": "ts-node scripts/w13_traffic.ts",
+    "w13:collect": "ts-node scripts/w13_collect_fees.ts",
+    "w13:close": "ts-node scripts/w13_close_position.ts",
+    "status": "ts-node scripts/status.ts"
+  },
+  "dependencies": {
+    "@coral-xyz/anchor": "0.31.1",
+    "@raydium-io/raydium-sdk-v2": "0.2.87-alpha",
+    "@solana/spl-token": "0.4.13",
+    "@solana/web3.js": "1.98.2",
+    "bn.js": "5.2.1",
+    "bs58": "6.0.0",
+    "decimal.js": "10.5.0"
+  },
+  "devDependencies": {
+    "@types/bn.js": "5.1.6",
+    "@types/chai": "4.3.20",
+    "@types/mocha": "10.0.10",
+    "@types/node": "22.15.3",
+    "chai": "4.5.0",
+    "mocha": "10.8.2",
+    "prettier": "3.5.3",
+    "ts-mocha": "10.1.0",
+    "ts-node": "10.9.2",
+    "typescript": "5.8.3"
+  }
+}
