@@ -16,6 +16,7 @@
 | 12 | Второе хранилище, swap через CPI в Raydium, защита от slippage | `set_pool.rs`, `swap.rs` |
 | 13 | Позиция vault в CLMM: открыть → собрать комиссии → закрыть, ребалансировка | `position.rs` |
 | 14 | Веб-интерфейс (Phantom/Solflare) + страница администратора | `app/` |
+| 15 | Сценарий Demo Day, ответы на вопросы жюри | [`DEMO.md`](DEMO.md) |
 
 ---
 
@@ -206,6 +207,26 @@ Phantom или Solflare → переключить на **devnet**. Пользо
 
 **Почему пул «A за 1 B».** Raydium упорядочивает токены пула по адресу: здесь token0 = B, token1 = A,
 поэтому цена пула выражена как «A за 1 B». Программа vault это учитывает (`order_by_pool`).
+
+### Ребалансировка (неделя 13, devnet)
+
+Второй прогон: в vault 500 A от пользователя.
+
+| Шаг | Что произошло | Транзакция |
+|---|---|---|
+| 1 | Swap 250 A → 249.37 B, чтобы были оба токена | [TgxBUH…](https://explorer.solana.com/tx/TgxBUH6KVeYN3qKFAtzn27Pa9nRcM4B1G2mZsyTNdQ1b1iYbox43WtSQzDwxRzVAF5D6nZTjmtQTjKdMfpF1FwR?cluster=devnet) |
+| 2 | Позиция ±5%: 0.9474 … 1.0492 (тики −540 … 480), цена 1.0006 | [i3gQ5W…](https://explorer.solana.com/tx/i3gQ5WLsxosxrsJ9bBo4Y7AXwKmfffbrmQ9frnZzPhTeYCYL2WNWfy7eRmohtNd84sVwQnf3iQr7J1wkVqJCyuY?cluster=devnet) |
+| 3 | Крупный обмен 15 000 с другого кошелька: цена 1.0006 → **1.0665** — выше верхней границы (тик 643 > 480), позиция перестала зарабатывать | [5bEfqf…](https://explorer.solana.com/tx/5bEfqfvdp8bYAr6xzWxosinkeN8ZZjQmt7HkwJ4wotwnM1rQG883BL7REAw7ebD689sdWB3TQRDnTeQ9S76U8kEg?cluster=devnet) |
+| 4 | Закрытие старой позиции: вернулось **468.78 A и 0 B** — выше диапазона позиция целиком в token1 (здесь это A) | [2DjSzn…](https://explorer.solana.com/tx/2DjSznELWxnbrLnYvBEHm2Egrd8vGh7m6Np3NNvB1LYfQvpKfxVjT9wrYDxfEqdu1x5ovPZ1E2FVh1Vne8VYWBLU?cluster=devnet) |
+| 5 | Swap 100 A → 93.51 B — снова два токена для новой позиции | [546KTf…](https://explorer.solana.com/tx/546KTfruufafWHxos24K8zRDjiuAKfaEUjQz4L3fPfWF61YJcwsEJQriLaWj2gmZ5A32BLWaNUjzC2cCya7KT7P9?cluster=devnet) |
+| 6 | **Новая позиция вокруг новой цены** ±5%: 1.0121 … 1.1140 (тики 120 … 1080, текущий 647) | [3ygTcV…](https://explorer.solana.com/tx/3ygTcVmokdiN2Ei316J3AHVDYpXVsLBat6i2pkJuEy1SpeNgsLkE7ZwHRtUHE1tW4M5E9mjrGin6aG27MmSeJC9D?cluster=devnet) |
+| 7 | Закрытие (для вывода пользователей): 164.03 A + 126.10 B | [3WVRjL…](https://explorer.solana.com/tx/3WVRjLWdp7phhi1Ewv4NFWnLoWpszXck9Kx2UENMFmFi6YoZ6ZKZ8bhdSFutLmjfwCBLcJHvPLsq9vEzM27yZm2P?cluster=devnet) |
+| 8 | Весь B → A: 127.37 B → ~135.5 A | [PPyMyf…](https://explorer.solana.com/tx/PPyMyfjhXtTEu5fxEK3ocLR1o9JkKxpdj2tLP88KfwbCfPVZTCWKypGNNG9jGASy5fuPUW6itGdd3yLPaonFz9m?cluster=devnet) |
+
+**Итог:** в vault 506.79 A на 500 share — **цена share 1.0136 A (+1.36%)**. Крупный обмен прошёл через
+диапазон vault: позиция взяла комиссию 0.25% с той части обмена, что прошла через её ликвидность, и
+продала B по растущей цене. Это и есть «работа» денег: доход увеличил котёл, а share-токены
+пользователей подорожали без выпуска новых.
 
 **Неделя 11 — почему ±10%.** Цена тестового пула двигается только от наших обменов, поэтому ±10% хватает,
 чтобы позиция оставалась в диапазоне на всех демо-обменах, а ликвидность при этом намного
