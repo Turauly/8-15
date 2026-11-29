@@ -346,6 +346,6 @@ Admin не может забрать токены: владелец хранил
 
 | Участник | Что сделал |
 |---|---|
-| | |
+| Мухаммаддин Тураұлы | Весь проект (индивидуально): программа на Anchor — vault, share-токены, депозит/вывод, CPI в Raydium CLMM (swap, открытие позиции, сбор комиссий, закрытие); тесты; скрипты по неделям 8–13 и прогон в devnet (пул, обмены, позиция, ребалансировка); веб-интерфейс с панелью администратора; README и сценарий Demo Day |
 
 Стек: Anchor 0.31.1 · Solana 2.1 · [raydium-clmm-cpi](https://github.com/raydium-io/raydium-cpi/tree/anchor-0.31.1) · Raydium SDK v2 · React + Vite + wallet-adapter.
