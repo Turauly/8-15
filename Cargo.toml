@@ -6,6 +6,8 @@ resolver = "2"
 overflow-checks = true
 lto = "fat"
 codegen-units = 1
+# размер .so напрямую определяет rent за деплой — оптимизируем по размеру
+opt-level = "z"
 
 [profile.release.build-override]
 opt-level = 3

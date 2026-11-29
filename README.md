@@ -162,14 +162,60 @@ Phantom или Solflare → переключить на **devnet**. Пользо
 
 ---
 
-## Результаты прогона
+## Результаты в devnet
 
-### Где запускалось
+Все адреса и подписи — также в `scripts/devnet-state.json`. Ссылки ведут в Solana Explorer (devnet).
 
-Деплой в devnet ждёт devnet SOL (faucet ограничивает airdrop). Поэтому весь сценарий недель 8–13
-прогнан на **локальном валидаторе с настоящей программой Raydium CLMM, склонированной из devnet**
-(`DRayAUgE…`, AMM-конфиги и Metaplex — `scripts/localnet-validator.sh`). Это тот же байткод Raydium,
-что в devnet, и те же CPI. Адреса и подписи — в `scripts/localnet-state.json`.
+| Что | Адрес |
+|---|---|
+| Программа | [`BtVPg6QESSwC4MBzWLYmwQsqK9ux4isyypX2RboUDuer`](https://explorer.solana.com/address/BtVPg6QESSwC4MBzWLYmwQsqK9ux4isyypX2RboUDuer?cluster=devnet) |
+| Токен A (депозитный) | [`BKYCbWsRhUqUBescSoGn2dJ3nJTffJpvcqr1DRue13z8`](https://explorer.solana.com/address/BKYCbWsRhUqUBescSoGn2dJ3nJTffJpvcqr1DRue13z8?cluster=devnet) |
+| Токен B | [`6SKfqkkpFgDquYESaZWgHHTDuxySmL2SX7j8JaswtUsE`](https://explorer.solana.com/address/6SKfqkkpFgDquYESaZWgHHTDuxySmL2SX7j8JaswtUsE?cluster=devnet) |
+| VaultState | [`A3avaRMHCbipxyw2jajvxEab3Qp3EdP4LK4BgCBSdWtc`](https://explorer.solana.com/address/A3avaRMHCbipxyw2jajvxEab3Qp3EdP4LK4BgCBSdWtc?cluster=devnet) |
+| PDA authority | [`CxK7SMFHcv6b2MwSG2eDBQpJD243vfFGhyEKqDGbTLgU`](https://explorer.solana.com/address/CxK7SMFHcv6b2MwSG2eDBQpJD243vfFGhyEKqDGbTLgU?cluster=devnet) |
+| share_mint | [`Bn6ff89gapyyg23NDUpTBb5v3XG2pnWaFdbeWFRvX9B`](https://explorer.solana.com/address/Bn6ff89gapyyg23NDUpTBb5v3XG2pnWaFdbeWFRvX9B?cluster=devnet) |
+| deposit_vault | [`Cc1fVCBboZ32hnTM1V1coeYVxqhzv16PDNcEH8bYiD3U`](https://explorer.solana.com/address/Cc1fVCBboZ32hnTM1V1coeYVxqhzv16PDNcEH8bYiD3U?cluster=devnet) |
+| second_vault | [`EjVyr9n8YorzY7mc8VNABFfQphiUG6nLWQ2kzcgLv2Yp`](https://explorer.solana.com/address/EjVyr9n8YorzY7mc8VNABFfQphiUG6nLWQ2kzcgLv2Yp?cluster=devnet) |
+| CLMM-пул Raydium (fee 0.25%, tickSpacing 60) | [`CSWmAwNr5t2qd3G4tBmXspPZ2dHjb6GsytyQFwBtS7SQ`](https://explorer.solana.com/address/CSWmAwNr5t2qd3G4tBmXspPZ2dHjb6GsytyQFwBtS7SQ?cluster=devnet) |
+| Ручная позиция (нед. 11), NFT | [`4iKqRhfyPUYza8tReamp6EsS1hHU92EMsQrVWLg6759g`](https://explorer.solana.com/address/4iKqRhfyPUYza8tReamp6EsS1hHU92EMsQrVWLg6759g?cluster=devnet) |
+
+| Неделя | Что произошло | Транзакция |
+|---|---|---|
+| 8 | Vault создан (настройки, share-mint, хранилище) | [5QLD2X…](https://explorer.solana.com/tx/5QLD2XQVj3VQnjrHmegQMeoXkMAx6j6XmGbNcFwFVkTMnni1Tz43NZJnfq2pnszvKrQqkcyLUiEXbVKCr3qnadXn?cluster=devnet) |
+| 8 | Карточка пользователя | [3PgtwN…](https://explorer.solana.com/tx/3PgtwNgMKZ6v7PR17omkiWTUicnXUzfWi6FEQzL5eDutvdDkDmAVF7EnnkKiiHojXNaTN1yhWuVwJ4xZquoguKPr?cluster=devnet) |
+| 9 | Депозит 1000 A → 1000 share (1:1) | [2pz58X…](https://explorer.solana.com/tx/2pz58XkPAn2ZXVvZfmLxCv9Vq9v4DFHQseTrJzVLNqHi5yfnD6XdWKntoer2FmvkHyZZMG3HzikFubuCochAYx66?cluster=devnet) |
+| 10 | Вывод 200 share → 200 A (Inner: `Burn` + `Transfer` от PDA) | [5sABQS…](https://explorer.solana.com/tx/5sABQSoFkodUd1YHw7bP6phHJpA1ZxbXf3zXxZP83J4pfqz2KX2uWU3YhZcppZRcE7t5SJ3rcHkHmtiAuCTLwE3S?cluster=devnet) |
+| 11 | CLMM-пул A/B, начальная цена 1.0 | [v7CZ3A…](https://explorer.solana.com/tx/v7CZ3ALeWcxDvR6n7Td9DkFS3nAp6XBuSDFRoBmWVoc2Ut4vP4trDTM8EzCEQhzcs77rXyKaCYDK9qtnHwXzz5L?cluster=devnet) |
+| 11 | Ручная позиция ±10% (0.8976 … 1.0942, тики −1080 … 900), 20 000 A | [j7sYoc…](https://explorer.solana.com/tx/j7sYocFY16aUk5pT8S7bDPK2xb8fyEqqcKLBHrfzCeMeuwpb6eiFE3RzTPMTHZnf2zFvceSMR7E3KVpD6UxQG8h?cluster=devnet) |
+| 12 | Пул подключён к vault, создан second_vault | [64XNmM…](https://explorer.solana.com/tx/64XNmM29jJYacavjRepY4NZHZgueY5kZiM583JsMPbRSAot6AUvVhZNorhB7XurJjsyiE9ApzuRijpFxb61896nx?cluster=devnet) |
+| 12 | Swap vault 2000 A → 1986.28 B (минимум 1966.42); цена пула 1.000000 → 1.008797 (A за 1 B) | [5dNdb3…](https://explorer.solana.com/tx/5dNdb3pfML9gWWHbGwL9cQfRxJbE6EwuFZa8tSUxvkpsgfZLX3PgQZRfFzz5n6nVbcBbPCuGwzsFN7Ygw2eruPiF?cluster=devnet) |
+| 12 | **Отклонённый** swap: минимум на 5% выше ожидаемого → Raydium `TooLittleOutputReceived` (6018) | [23VTh9…](https://explorer.solana.com/tx/23VTh9mBifi1TLnWeUfE4LJegauJFQ3LHrUidLKWq9GGsMVMRUzThduJW1q8Dw9GmYgnt2seq6eoJgqFH2URZthp?cluster=devnet) |
+| 13 | Позиция vault ±5% (тики −480 … 540), ~1966 B + ~2482 A, NFT у PDA | [2uzsAo…](https://explorer.solana.com/tx/2uzsAotRq2LLFEqVAbt569t3eGCjooVwH7xi7nimMLkrGQ1ZgTHQJy5AaAfq5o1ei8sR8AmYdyTJg6oEurdvcFC3?cluster=devnet) |
+| 13 | 6 обменов по 3000 с другого кошелька, затем **сбор комиссий: +3.0746 A и +3.0746 B** | [44SPUd…](https://explorer.solana.com/tx/44SPUdh1oRrhh6yyPGz1PSf1yyd4nSFGZpN7j9DksjFWYi8j19wszt6SqqTEF5uNVR7zrMUXWnjnD8yKh23SycUv?cluster=devnet) |
+| 13 | Закрытие позиции: вернулось 2461.07 A + 1986.83 B | [2i7r3L…](https://explorer.solana.com/tx/2i7r3LrdHZq27htqpbSZUen78pLCU9oaeX2ZtJLFDgVUjfbXBgshPumBreYd4XTNFE6ryJMuAo6zwtvscnkaUoMW?cluster=devnet) |
+| 13 | Весь B (2009.77) обменян обратно в A | [LKhLwP…](https://explorer.solana.com/tx/LKhLwPN9ohEXz8iD8h7wYxv6VBWw9tTte1jWFzxnrY1NgfL3NvQ18nJ3kR82e5f6zfN1sMcgvXNwM3JVHEhpYjx?cluster=devnet) |
+| итог | Пользователь сжёг 5800 share → получил 5795.02 A (цена share 0.99914) | [3CN1RK…](https://explorer.solana.com/tx/3CN1RKUhHnYUUyrFY4A7Y5pkd1iXxHiDtZgV7cMv2uX4LSmKKQHrUYpPgpfktfXzbF5W86ntgpdk21vJG8FuAfqp?cluster=devnet) |
+
+После сценария в vault снова внесено 500 A — чтобы веб-интерфейс показывал живые данные.
+
+**Доход и затраты.** Позиция vault заработала **≈6.15 токенов комиссий** (3.07 A + 3.07 B) на ~4450
+размещённых. Но два собственных обмена vault (2000 A → B и обратно) стоили ≈ 2 × 0.25% и сдвигали цену,
+поэтому итоговая цена share — 0.99914: комиссии почти, но не полностью перекрыли затраты на ребалансировку.
+Это и есть главный вопрос стратегии: доход от комиссий должен быть больше стоимости обменов и
+переставления диапазона. С большим трафиком через диапазон (`w13:traffic -- --swaps 40`) цена share > 1.
+
+**Почему пул «A за 1 B».** Raydium упорядочивает токены пула по адресу: здесь token0 = B, token1 = A,
+поэтому цена пула выражена как «A за 1 B». Программа vault это учитывает (`order_by_pool`).
+
+**Неделя 11 — почему ±10%.** Цена тестового пула двигается только от наших обменов, поэтому ±10% хватает,
+чтобы позиция оставалась в диапазоне на всех демо-обменах, а ликвидность при этом намного
+концентрированнее, чем «от 0 до ∞». Для позиции vault (нед. 13) выбрано ±5% по правилу из методички:
+уже — больше комиссий на единицу ликвидности, но чаще нужна ребалансировка.
+
+### Локальный прогон (без devnet SOL)
+
+Тот же сценарий можно прогнать на **локальном валидаторе с настоящей программой Raydium CLMM,
+склонированной из devnet** (`scripts/localnet-validator.sh`). Адреса — в `scripts/localnet-state.json`.
 
 ```bash
 bash scripts/localnet-validator.sh                     # в WSL, отдельный терминал
@@ -178,9 +224,11 @@ solana airdrop 100 --url $RPC_URL
 npm run w8:init  # … дальше те же команды, что в разделе «Сценарий по неделям»
 ```
 
-Для devnet: пополните кошелёк (`solana address`) на ~5 SOL через https://faucet.solana.com,
-затем `anchor deploy --provider.cluster devnet` и те же скрипты без `RPC_URL` — они запишут
-адреса в `scripts/devnet-state.json`.
+Devnet SOL: faucet https://faucet.solana.com (с GitHub — больше лимит) или
+`scripts/get-devnet-sol.sh` (Proof-of-Work faucet, нужен ~0.01 SOL на комиссии).
+
+<details>
+<summary>Результаты локального прогона</summary>
 
 | Что | Адрес / транзакция (localnet + Raydium из devnet) |
 |---|---|
@@ -214,6 +262,8 @@ npm run w8:init  # … дальше те же команды, что в разд
 чтобы позиция оставалась в диапазоне на всех демо-обменах, и при этом ликвидность заметно
 концентрированнее, чем «от 0 до ∞». Для позиции vault выбрано ±5% — уже, значит больше комиссий на
 единицу ликвидности, но чаще нужна ребалансировка.
+
+</details>
 
 ## CPI в транзакции вывода (неделя 10)
 

@@ -24,7 +24,8 @@ main(async () => {
   console.log(`  total_deposited:  ${v.totalDeposited.toNumber() / 1e6}`);
   if (!v.pool.equals(PublicKey.default)) {
     const k = await clmmPoolKeys(v.pool);
-    console.log(`  пул:              ${addr(v.pool)}  цена ${k.price.toFixed(6)} B/A, тик ${k.tickCurrent}`);
+    const [t0, t1] = k.mint0.equals(v.depositMint) ? ["A", "B"] : ["B", "A"];
+    console.log(`  пул:              ${addr(v.pool)}  цена ${k.price.toFixed(6)} ${t1} за 1 ${t0}, тик ${k.tickCurrent}`);
     console.log(`  в хранилище B:    ${await ui(p.secondVault)}`);
   }
   if (!v.positionNftMint.equals(PublicKey.default)) {

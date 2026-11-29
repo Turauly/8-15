@@ -149,7 +149,7 @@ export function raydiumFor(owner: Keypair, loadToken = false): Promise<Raydium> 
 }
 export const txVersion = TxVersion.V0;
 
-/** Диапазон ±pct% вокруг цены → тики, выровненные по tickSpacing. Цена = B за 1 A. */
+/** Диапазон ±pct% вокруг цены → тики, выровненные по tickSpacing. Цена = token1 за 1 token0 пула. */
 export function rangeTicks(price: Decimal, pct: number, decA: number, decB: number, spacing: number) {
   const tick = (p: Decimal) => TickUtil.toTickIndex(TickUtil.priceToTick(p, decA, decB), spacing);
   let tickLower = tick(price.mul(1 - pct / 100));

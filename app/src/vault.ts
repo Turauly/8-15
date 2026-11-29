@@ -169,7 +169,8 @@ export async function fetchStatus(program: Program<LiquidityVault>, user?: Publi
     sharePrice: supply > 0 ? inVaultA / supply : 1,
     hasPool,
     hasPosition,
-    poolPrice: pool?.price.toNumber() ?? null,
+    // pool.price = token1 за 1 token0; приводим к «B за 1 A» независимо от порядка токенов в пуле
+    poolPrice: pool ? (pool.mint0.equals(v.depositMint) ? pool.price.toNumber() : 1 / pool.price.toNumber()) : null,
     position,
     user: userInfo,
   };

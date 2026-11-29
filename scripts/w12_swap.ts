@@ -78,10 +78,16 @@ main(async () => {
     // Пропускаем preflight, чтобы упавшая транзакция попала в сеть и была видна в Explorer.
     const t = await builder.transaction();
     const sig = await connection.sendTransaction(t, [payer], { skipPreflight: true });
-    const bh = await connection.getLatestBlockhash();
-    const res = await connection.confirmTransaction({ signature: sig, ...bh }, "confirmed");
     saveState({ txs: { swapRejected: sig } });
-    console.log(res.value.err ? "Обмен отклонён (slippage), как и ожидалось:" : "Неожиданно прошёл:", tx(sig));
+    let err: unknown = null;
+    try {
+      const bh = await connection.getLatestBlockhash();
+      err = (await connection.confirmTransaction({ signature: sig, ...bh }, "confirmed")).value.err;
+    } catch (e) {
+      err = e; // web3.js бросает исключение, если транзакция упала
+    }
+    console.log(err ? "Обмен отклонён (slippage), как и ожидалось:" : "Неожиданно прошёл:", tx(sig));
+    if (err) console.log("Ошибка:", JSON.stringify(err));
     return;
   }
 
@@ -89,5 +95,7 @@ main(async () => {
   saveState({ txs: { [sellDeposit ? "swapAtoB" : "swapBtoA"]: sig } });
   const after = await clmmPoolKeys(v.pool);
   console.log("Обмен выполнен:", tx(sig));
-  console.log(`Цена пула (B за 1 A): было ${priceBefore.toFixed(6)}, стало ${after.price.toFixed(6)}`);
+  const t0 = after.mint0.equals(tokenA) ? "A" : "B";
+  const t1 = t0 === "A" ? "B" : "A";
+  console.log(`Цена пула (${t1} за 1 ${t0}): было ${priceBefore.toFixed(6)}, стало ${after.price.toFixed(6)}`);
 });

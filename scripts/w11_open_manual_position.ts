@@ -25,7 +25,7 @@ main(async () => {
   const { mintA, mintB } = poolInfo;
   const r = rangeTicks(new Decimal(poolInfo.price), rangePct, mintA.decimals, mintB.decimals, poolInfo.config.tickSpacing);
   const { tickLower, tickUpper } = r;
-  console.log(`Цена пула: ${poolInfo.price} (B за 1 A)`);
+  console.log(`Цена пула: ${poolInfo.price} (${mintB.address.slice(0, 4)}… за 1 ${mintA.address.slice(0, 4)}…, т.е. token1 за token0)`);
   console.log(`Диапазон: ${r.priceLower.toFixed(6)} … ${r.priceUpper.toFixed(6)} (тики ${tickLower} … ${tickUpper})`);
 
   const baseAmount = new BN(Math.round(amount * 10 ** mintA.decimals));
