@@ -1,0 +1,24 @@
+{
+  "mint": "7h69Vsc2HDSSBtHZV836m2xKqzTbMGPiVBzizeMB6d52",
+  "issuer": "9JSBbDT19aWVuSt9Eww1fWBPH9R1rirwKTYAP8Ri53QX",
+  "balances": {
+    "sender": 75000,
+    "receiver": 14975,
+    "issuerFees": 25,
+    "outsider": 0
+  },
+  "withheldFeeCollected": 25,
+  "supply": 90000,
+  "txs": {
+    "createMint": "4b66uvQ6VZ4amTTqSqwHyR5TRnGXdKnKAEtSNEecaXsXcTMkrUk76rQNXErN3Z472KDJ77JDvKJ9UyzzasmqhpHF",
+    "metadata": "5EaWD72wVaNfkBE8wUTY9zkUF7uQm96HBFpsvYMybxKTRXzy4MPrDpALFi557vUXEA25AyifRQfimP2zDBrzDGQh",
+    "kycIssuer": "ETif54DtV9HtFbkKwJKfZ9Qt5cqtZs335GfbaJE3rCPnPwJ2WHZsLnXVSzTmwqxxiauXB5DFLcyo75WAT1wAbx1",
+    "kycSender": "5rfXGECnytqYtvPAddRDkQKLz1aEo3ywJmiixfv5QVqyXgKe73x3DUUVYwY3PM5FAeVetqK4qzofipBwjTpPgc4N",
+    "kycReceiver": "4639ZACZzkPTUz3DQTZJzsGgZC9qDNVN4i8n5hDb79g2PBGKVVAMXrKCPbDFw2eJaUiWeWWE1uKrGVjTLU2LAuAy",
+    "mintReserve": "3HCZLLiPEn8avnzcq8W8Mb4xQU5emTuyoFj5fpgVqcp4t93XXVXCcZEc8JwoVr62tRN8vCbYmzXzdiXus4ynwoCF",
+    "payment": "2xi6jTyGeRxfXpKRygDXHqRfbNWraU59Cgw5AwZULFtYV1Zg59gx7UuyEcfsEUJ2syj5BFHx4idsGswpuDqsGfYs",
+    "rejectedNoKyc": "58XRtwyESuDKHNi1M6T9yxnJm6rxQVSUvhNXMrTHQNb6oH8KiiCyxWRJaQFdte1VD6Un8nLoc9zYseuFuVZQT1xD",
+    "collectFees": "4BCtTvDELCiYN3xm2aQsDLK1ULJpyzsgaKCBXaBz8Pv2SaxUDTfCP6ZAGnBzt9QuofSHqe5Dtifi2MG8Yr9TeH86",
+    "redeem": "3UKixEXodNBq2H87uJmZcGsdGgLQjX4uKPaCzMBfmWnajuRPsseGST1eSsBQhhA2dun8fc4rAkz5bfmdZFHG7KTu"
+  }
+}

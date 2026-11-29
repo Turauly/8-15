@@ -1,0 +1,21 @@
+[package]
+name = "security-lab"
+version = "0.1.0"
+description = "Security & Exploit Lab: намеренно уязвимая программа и её исправленная версия"
+edition = "2021"
+rust-version = "1.79"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "security_lab"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build"]
+
+[dependencies]
+anchor-lang = "=0.31.1"

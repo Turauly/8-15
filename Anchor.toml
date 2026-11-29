@@ -12,6 +12,7 @@ liquidity_vault = "BtVPg6QESSwC4MBzWLYmwQsqK9ux4isyypX2RboUDuer"
 
 [programs.localnet]
 liquidity_vault = "BtVPg6QESSwC4MBzWLYmwQsqK9ux4isyypX2RboUDuer"
+security_lab = "AZH2JqrDw1KKoEBZ1f9hYvZqAfkcRyQBp1TYCQMJYX6d"
 
 [registry]
 url = "https://api.apr.dev"

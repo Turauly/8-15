@@ -35,3 +35,12 @@ button:disabled { opacity: 0.4; cursor: not-allowed; }
 .banner.err, .err { color: var(--err); }
 .warn { color: var(--warn); }
 footer { margin-top: 24px; font-size: 13px; word-break: break-all; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 500; font-size: 12px; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.okc { color: var(--ok); }
+.bars { display: flex; flex-direction: column; gap: 4px; }
+.barrow { display: grid; grid-template-columns: 110px 1fr 32px; align-items: center; gap: 8px; }
+.bar { height: 12px; background: var(--accent); border-radius: 4px; min-width: 2px; }
+.card { overflow-x: auto; }

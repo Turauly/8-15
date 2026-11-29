@@ -18,6 +18,18 @@
 | 14 | Веб-интерфейс (Phantom/Solflare) + страница администратора | `app/` |
 | 15 | Сценарий Demo Day, ответы на вопросы жюри | [`DEMO.md`](DEMO.md) |
 
+### Дополнительно: задания по силлабусу курса
+
+| Неделя силлабуса | Задание | Где |
+|---|---|---|
+| 9 · DeFi на Solana | Интеграция DeFi-протокола в приложение | весь Liquidity Vault (Raydium CLMM) |
+| 10 · RPC, API и blockchain data | Dashboard: балансы, токены, транзакции, активность программ | [`app/dashboard.html`](app/src/dashboard.tsx) — `cd app && npm run dev` → http://localhost:5173/dashboard.html |
+| 11 · CPI и composable applications | Приложение, взаимодействующее с несколькими программами | vault → Token Program, System Program, Raydium CLMM (→ Token / Token-2022 / Memo) |
+| 12 · Security & Exploit Lab | Уязвимая программа → exploit → исправление | [`security-lab/README.md`](security-lab/README.md), программа [`programs/security_lab`](programs/security_lab/src/lib.rs), тесты [`tests/security_lab.ts`](tests/security_lab.ts) |
+| 13 · RWA, Stablecoins и платежи | Проект stablecoin-платежей + прототип | [`rwa/README.md`](rwa/README.md) — tKZT на Token-2022 в devnet |
+| 14 · Capstone | Финальный продукт | Liquidity Vault + веб-интерфейс |
+| 15 · Demo Day | Презентация и live demo | [`DEMO.md`](DEMO.md) |
+
 ---
 
 ## Схема аккаунтов
@@ -111,7 +123,7 @@ solana config set --url devnet && solana airdrop 2
 yarn install            # или npm install
 anchor build
 cargo test -p liquidity-vault --lib   # unit-тесты math.rs
-anchor test             # tests/vault.ts на локальном валидаторе
+anchor test             # tests/vault.ts + tests/security_lab.ts на локальном валидаторе (15 тестов)
 ```
 
 ### 2. Деплой в devnet
@@ -346,6 +358,6 @@ Admin не может забрать токены: владелец хранил
 
 | Участник | Что сделал |
 |---|---|
-| Мухаммаддин Тураұлы | Весь проект (индивидуально): программа на Anchor — vault, share-токены, депозит/вывод, CPI в Raydium CLMM (swap, открытие позиции, сбор комиссий, закрытие); тесты; скрипты по неделям 8–13 и прогон в devnet (пул, обмены, позиция, ребалансировка); веб-интерфейс с панелью администратора; README и сценарий Demo Day |
+| Мухаммаддин Тураұлы | Весь проект (индивидуально): программа на Anchor — vault, share-токены, депозит/вывод, CPI в Raydium CLMM (swap, открытие позиции, сбор комиссий, закрытие); тесты; скрипты по неделям 8–13 и прогон в devnet (пул, обмены, позиция, ребалансировка); веб-интерфейс с панелью администратора и RPC-дашборд; Security Lab (2 уязвимости, эксплойты, исправления); tKZT — проект stablecoin-платежей на Token-2022; README и сценарий Demo Day |
 
 Стек: Anchor 0.31.1 · Solana 2.1 · [raydium-clmm-cpi](https://github.com/raydium-io/raydium-cpi/tree/anchor-0.31.1) · Raydium SDK v2 · React + Vite + wallet-adapter.
