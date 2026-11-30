@@ -12,7 +12,7 @@ import {
   type ParsedTransactionWithMeta,
 } from "@solana/web3.js";
 import { TOKEN_2022_PROGRAM_ID, TOKEN_PROGRAM_ID } from "@solana/spl-token";
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles.css";
 import devnetState from "./generated/devnet-state.json";
@@ -67,20 +67,46 @@ type Data = {
   activity: { hour: string; count: number }[];
 };
 
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const isRateLimit = (e: unknown) => /429|Too many requests/i.test(String((e as any)?.message ?? e));
+
+/**
+ * Публичный RPC devnet ограничивает частоту запросов (HTTP 429).
+ * Поэтому запросы идут по одному, с паузой, а при 429 повторяются с нарастающей задержкой.
+ */
+async function rpc<T>(fn: () => Promise<T>, tries = 5): Promise<T> {
+  for (let attempt = 1; ; attempt++) {
+    await sleep(120);
+    try {
+      return await fn();
+    } catch (e) {
+      if (attempt >= tries || !isRateLimit(e)) throw e;
+      await sleep(1500 * attempt);
+    }
+  }
+}
+
+function friendlyError(e: unknown) {
+  if (isRateLimit(e)) {
+    return "Публичный RPC devnet временно ограничил число запросов. Подождите 10–20 секунд и нажмите «Показать» ещё раз.";
+  }
+  const msg = String((e as any)?.message ?? e);
+  if (/Invalid public key|Non-base58/i.test(msg)) return "Неверный адрес: проверьте, что он скопирован полностью.";
+  return msg;
+}
+
 async function loadNetwork() {
-  const [slot, epoch, perf, version] = await Promise.all([
-    conn.getSlot(),
-    conn.getEpochInfo(),
-    conn.getRecentPerformanceSamples(5),
-    conn.getVersion(),
-  ]);
+  const slot = await rpc(() => conn.getSlot());
+  const epoch = await rpc(() => conn.getEpochInfo());
+  const perf = await rpc(() => conn.getRecentPerformanceSamples(5));
+  const version = await rpc(() => conn.getVersion());
   const tps = perf.length ? perf.reduce((s, p) => s + p.numTransactions / p.samplePeriodSecs, 0) / perf.length : 0;
   return { slot, epoch: epoch.epoch, epochPct: (epoch.slotIndex / epoch.slotsInEpoch) * 100, tps, version: version["solana-core"] };
 }
 
 async function loadAddress(address: string, limit: number): Promise<Data> {
   const pk = new PublicKey(address);
-  const info = await conn.getAccountInfo(pk);
+  const info = await rpc(() => conn.getAccountInfo(pk));
   const kind = !info
     ? "Пустой адрес"
     : info.executable
@@ -89,11 +115,10 @@ async function loadAddress(address: string, limit: number): Promise<Data> {
         ? "Кошелёк (System)"
         : `Аккаунт данных (${KNOWN_PROGRAMS[info.owner.toBase58()] ?? short(info.owner.toBase58())})`;
 
-  const [t1, t2] = await Promise.all(
-    [TOKEN_PROGRAM_ID, TOKEN_2022_PROGRAM_ID].map((programId) =>
-      conn.getParsedTokenAccountsByOwner(pk, { programId }).catch(() => ({ value: [] as any[] })),
-    ),
-  );
+  const tokensOf = (programId: PublicKey) =>
+    rpc(() => conn.getParsedTokenAccountsByOwner(pk, { programId })).catch(() => ({ value: [] as any[] }));
+  const t1 = await tokensOf(TOKEN_PROGRAM_ID);
+  const t2 = await tokensOf(TOKEN_2022_PROGRAM_ID);
   const tokens: TokenRow[] = [
     ...t1.value.map((a: any) => ({ ...a, program: "Token" as const })),
     ...t2.value.map((a: any) => ({ ...a, program: "Token-2022" as const })),
@@ -104,12 +129,14 @@ async function loadAddress(address: string, limit: number): Promise<Data> {
     })
     .sort((a, b) => b.amount - a.amount);
 
-  const sigs: ConfirmedSignatureInfo[] = await conn.getSignaturesForAddress(pk, { limit });
-  // подробности — только для первых 15 (бесплатный RPC ограничивает частоту запросов)
-  const detailed = sigs.slice(0, 15);
+  const sigs: ConfirmedSignatureInfo[] = await rpc(() => conn.getSignaturesForAddress(pk, { limit }));
+  // подробности — только для первых 10 (бесплатный RPC ограничивает частоту запросов)
+  const detailed = sigs.slice(0, 10);
   const parsed: (ParsedTransactionWithMeta | null)[] = [];
   for (const s of detailed) {
-    parsed.push(await conn.getParsedTransaction(s.signature, { maxSupportedTransactionVersion: 0 }).catch(() => null));
+    parsed.push(
+      await rpc(() => conn.getParsedTransaction(s.signature, { maxSupportedTransactionVersion: 0 })).catch(() => null),
+    );
   }
   const txs: TxRow[] = sigs.map((s, i) => {
     const p = parsed[i];
@@ -153,22 +180,30 @@ function Dashboard() {
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
+  // показываем результат только последнего запроса (если успели нажать другой адрес)
+  const reqId = useRef(0);
   const load = useCallback(async (a: string) => {
+    const id = ++reqId.current;
     setBusy(true);
     setErr(null);
     try {
-      setData(await loadAddress(a.trim(), limit));
-    } catch (e: any) {
-      setErr(e?.message ?? String(e));
-      setData(null);
+      const d = await loadAddress(a.trim(), limit);
+      if (id === reqId.current) setData(d);
+    } catch (e) {
+      if (id === reqId.current) {
+        setErr(friendlyError(e));
+        setData(null);
+      }
     } finally {
-      setBusy(false);
+      if (id === reqId.current) setBusy(false);
     }
   }, [limit]);
 
   useEffect(() => {
-    loadNetwork().then(setNet).catch(() => {});
-    if (address) load(address);
+    (async () => {
+      await loadNetwork().then(setNet).catch(() => {});
+      if (address) await load(address);
+    })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
