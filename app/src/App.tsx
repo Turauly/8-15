@@ -9,6 +9,7 @@ import {
   adminOpenPosition,
   adminSwap,
   deposit,
+  DEPOSIT_MINT,
   explorerAddr,
   explorerTx,
   fetchStatus,
@@ -113,12 +114,21 @@ export default function App() {
               {blocked && (
                 <p className="warn">Средства vault сейчас в позиции или во втором токене — вносить и выводить можно после того, как администратор закроет позицию и обменяет B обратно в A.</p>
               )}
+              {s.user.tokenA === 0 && (
+                <p className="warn">
+                  На кошельке нет тестового токена A (<a href={explorerAddr(DEPOSIT_MINT)} target="_blank" rel="noreferrer">mint {DEPOSIT_MINT.toBase58().slice(0, 6)}…</a>).
+                  Это учебный токен devnet: попросите администратора прислать его на адрес <b>{wallet.publicKey.toBase58()}</b>.
+                </p>
+              )}
               <div className="actions">
                 <label>
                   Внести
                   <input value={amount} onChange={(e) => setAmount(e.target.value)} inputMode="decimal" />
                 </label>
-                <button disabled={busy || blocked} onClick={() => run("Депозит", () => deposit(program, wallet.publicKey, Number(amount)))}>
+                <button
+                  disabled={busy || blocked || !(Number(amount) > 0) || Number(amount) > s.user.tokenA}
+                  onClick={() => run("Депозит", () => deposit(program, wallet.publicKey, Number(amount)))}
+                >
                   Внести
                 </button>
                 <label>
@@ -126,7 +136,7 @@ export default function App() {
                   <input value={shares} placeholder={String(s.user.shares)} onChange={(e) => setShares(e.target.value)} inputMode="decimal" />
                 </label>
                 <button
-                  disabled={busy || blocked}
+                  disabled={busy || blocked || s.user.shares === 0}
                   onClick={() => run("Вывод", () => withdraw(program, wallet.publicKey, Number(shares || s.user!.shares)))}
                 >
                   Вывести
