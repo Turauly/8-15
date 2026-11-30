@@ -22,4 +22,3 @@ devnet-pow mine -d 3 --reward 0.02 --no-infer -t 5500000000 -u https://api.devne
 
 echo
 echo "Готово. Баланс: $(solana balance --url devnet)"
-echo "Напишите Claude: «болды»"

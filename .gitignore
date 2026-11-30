@@ -6,7 +6,6 @@ node_modules/
 dist/
 app/dist/
 app/src/generated/
-.claude/
 
 # КЛЮЧИ И SEED-ФРАЗЫ НЕ КОММИТИМ
 *.json.key
