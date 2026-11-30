@@ -181,7 +181,7 @@ function Dashboard() {
         <div>
           <h1>Solana Dashboard</h1>
           <p className="muted">
-            {IS_LOCAL ? "localnet" : "devnet"} · данные напрямую из JSON-RPC · <a href="/">← Liquidity Vault</a>
+            {IS_LOCAL ? "localnet" : "devnet"} · данные напрямую из JSON-RPC · <a href="./">← Liquidity Vault</a>
           </p>
         </div>
       </header>

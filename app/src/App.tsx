@@ -75,7 +75,7 @@ export default function App() {
           <h1>Liquidity Vault</h1>
           <p className="muted">
             Учебный vault на Solana {IS_LOCAL ? "localnet (Raydium из devnet)" : "devnet"} · Raydium CLMM ·{" "}
-            <a href="/dashboard.html">RPC-дашборд →</a>
+            <a href="./dashboard.html">RPC-дашборд →</a>
           </p>
         </div>
         <WalletMultiButton />
